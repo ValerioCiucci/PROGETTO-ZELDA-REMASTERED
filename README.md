@@ -12,7 +12,8 @@ The legend of Zelda 1986 Remastered, sviluppato per l'esame di Metodologie di Pr
 * **F:** Attacco / Usa oggetto selezionato
 * **1 - 4:** Selezione slot inventario
 * **Invio / Start:** Conferma
-* * **P:** Pausa
+* * **P:* Pausa
+* * **F11:* Schermo intero 
 
 ## Screenshot
 
