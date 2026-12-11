@@ -1,7 +1,6 @@
 # PROGETTO-ZELDA-REMASTERED
 
-The Legend of Zelda 1986 Remastered, sviluppato per l'esame di Metodologie di Programmazione (Sapienza Università di Roma) seguendo i design pattern **MVC** e **Observer**.
-
+The Legend of Zelda 1986 Remastered, sviluppato per l'esame di Metodologie di Programmazione (Sapienza Università di Roma) seguendo i design pattern **MVC** e **Observer**. Ho sviluppato questo gioco senza l'ausilio di framework o librerie esterne,affidandomi solamente alle API standard(Graphics2D,javax.sound,Swing):progettando da zero il rendering dei tile , il sistema di collisioni,la telecamera dinamica che segue il personaggio nei cambi di livello, e l'intera architettura del gioco
 ## Download e Avvio (Windows)
 1. Vai nella sezione **[Releases](../../releases/latest)** a destra e scarica il file `.zip`.
 2. Estrai l'intera cartella sul PC.
