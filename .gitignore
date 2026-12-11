@@ -1,0 +1,8 @@
+*.class
+bin/
+out/
+.settings/
+.project
+.classpath
+.idea/
+*.exe
