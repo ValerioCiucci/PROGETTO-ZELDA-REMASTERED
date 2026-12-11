@@ -1,29 +1,33 @@
 # PROGETTO-ZELDA-REMASTERED
 
-The legend of Zelda 1986 Remastered, sviluppato per l'esame di Metodologie di Programmazione (Sapienza Università di Roma) seguendo i design pattern **MVC** e **Observer**.
+The Legend of Zelda 1986 Remastered, sviluppato per l'esame di Metodologie di Programmazione (Sapienza Università di Roma) seguendo i design pattern **MVC** e **Observer**.
 
 ## Download e Avvio (Windows)
 1. Vai nella sezione **[Releases](../../releases/latest)** a destra e scarica il file `.zip`.
 2. Estrai l'intera cartella sul PC.
-3. Avvia l'eseguibile `.exe`
+3. Avvia l'eseguibile `.exe`.
 
 ## Comandi
-* **W A S D / Frecce:** Movimento
-* **F:** Attacco / Usa oggetto selezionato
-* **1 - 4:** Selezione slot inventario
-* **Invio / Start:** Conferma
-* * **P:* Pausa
-* * **F11:* Schermo intero 
+- **W A S D / Frecce:** Movimento
+- **F:** Attacco / Usa oggetto selezionato
+- **1 - 4:** Selezione slot inventario
+- **Invio / Start:** Conferma
+- **P:** Pausa
+- **F11:** Schermo intero
 
 ## Screenshot
 
+### Menu e Selezione Profilo
+![Selezione Profilo](selezione_profilo.png)
+
 ### Esplorazione e Mappa
-![Gameplay](Gameplay.png)
+![Gameplay](Gameplay%20.png)
 ![Gameplay 2](Gameplay2.png)
 ![Mappa](Mappa.png)
 
-### Stanze, Negozio e Boss
-![Prima Caverna](Prima_Caverna.png)
+### Stanze, Negozio e Boss Finale
+![Prima Caverna](Prima_caverna.png)
 ![Shop](Shop.png)
-![Stanza del Tesoro](StanzaTesoro.png)
+![Stanza Segreta](Stanza_segreta.png)
 ![Ganon](Ganon.png)
+![Zelda](Zelda.png)
