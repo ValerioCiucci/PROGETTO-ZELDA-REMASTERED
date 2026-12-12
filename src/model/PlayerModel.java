@@ -5,6 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Modello del personaggio giocabile (Link): gestisce inventario, risorse
+ * (rupie, frecce, pozioni, chiave, Triforza), attacchi, danni e stato
+ * del giocatore ad ogni frame.
+ *
+ * @author Valerio Ciucci
+ */
 public class PlayerModel extends EntityModel {
 
 	private int arrows = 0;
@@ -21,6 +28,11 @@ public class PlayerModel extends EntityModel {
 	int AnimationCoolDown = 0;
 	private boolean key = false;
 
+	/**
+	 * Inizializza Link con posizione di partenza, hitbox, inventario, vita e velocità.
+	 *
+	 * @param gm modello principale del gioco
+	 */
 	public PlayerModel(GameModel gm) {
 		super(EntityType.PLAYER, 300, 700, gm);
 
@@ -34,51 +46,116 @@ public class PlayerModel extends EntityModel {
 		direction = "down";
 	}
 
+	/**
+	 * Controlla se il giocatore ha preso la Triforza.
+	 *
+	 * @return true se la Triforza è stata raccolta, false altrimenti
+	 */
 	public boolean isTriforce() {
 		return triforce;
 	}
 
+	/**
+	 * Imposta il numero di frecce.
+	 *
+	 * @param arrows quantità di frecce
+	 */
 	public void setArrows(int arrows) {
 		this.arrows = arrows;
 	}
 
+	/**
+	 * Imposta il numero di pozioni.
+	 *
+	 * @param potions quantità di pozioni
+	 */
 	public void setPotions(int potions) {
 		this.potions = potions;
 	}
 
+	/**
+	 * Ritorna la lista degli oggetti nell'inventario.
+	 *
+	 * @return lista degli oggetti
+	 */
 	public List<Item> getInventory() {
 		return inventory;
 	}
 
+	/**
+	 * Svuota l'inventario.
+	 */
 	public void clearInventory() {
 		inventory.clear();
 	}
 
+	/**
+	 * Aggiunge un oggetto all'inventario e avvia l'evento di raccolta.
+	 *
+	 * @param item oggetto raccolto
+	 */
 	public void collectItem(Item item) {
 		inventory.add(item);
 		gm.startEvent(GameEvent.ITEM_FOUND);
 	}
 
+	/**
+	 * Aggiunge un oggetto all'inventario senza animazioni (usato nel caricamento).
+	 *
+	 * @param item oggetto da aggiungere
+	 */
 	public void addInventory(Item item) {
 		inventory.add(item);
 	}
 
+	/**
+	 * Ritorna il numero di pozioni.
+	 *
+	 * @return quantità di pozioni
+	 */
 	public int getPotions() {
 		return potions;
 	}
 
+	/**
+	 * Ritorna il numero di rupie.
+	 *
+	 * @return quantità di rupie
+	 */
 	public int getRupees() {
 		return rupees;
 	}
 
+	/**
+	 * Ritorna il punteggio attuale.
+	 *
+	 * @return punteggio della partita
+	 */
 	public int getScore() {
 		return score;
 	}
+	/**Imposta lo score del player.
+	 * 
+	 * @param s score da impostare
+	 */
+	public void setScore(int s) {
+		score=s;
+	}
 
+	/**
+	 * Ritorna l'indice dello slot selezionato nell'inventario.
+	 *
+	 * @return indice selezionato
+	 */
 	public int getSelectedIndex() {
 		return selectedIndex;
 	}
 
+	/**
+	 * Cambia lo slot selezionato nell'inventario e aggiorna la view.
+	 *
+	 * @param selectedIndex nuovo indice da selezionare
+	 */
 	public void setSelectedIndex(int selectedIndex) {
 		if (this.selectedIndex != selectedIndex) {
 			this.selectedIndex = selectedIndex;
@@ -86,6 +163,9 @@ public class PlayerModel extends EntityModel {
 		}
 	}
 
+	/**
+	 * Esegue l'attacco in base all'oggetto equipaggiato (spada, arco o boomerang).
+	 */
 	public void attack() {
 		if (getInventory().size() > getSelectedIndex()
 				&& (getInventory().get(getSelectedIndex()).getType() == ItemType.SWORD && getInventory().size() > 0
@@ -136,6 +216,11 @@ public class PlayerModel extends EntityModel {
 		}
 	}
 
+	/**
+	 * Applica il danno al giocatore e, se la vita finisce, salva il record e attiva il Game Over.
+	 *
+	 * @param amount danno subito
+	 */
 	@Override
 	public void takeDamage(float amount) {
 		if (amount > 0 && coolDown <= 0) {
@@ -156,14 +241,28 @@ public class PlayerModel extends EntityModel {
 		}
 	}
 
+	/**
+	 * Ritorna il numero di frecce.
+	 *
+	 * @return quantità di frecce
+	 */
 	public int getArrows() {
 		return arrows;
 	}
 
+	/**
+	 * Ritorna il cooldown rimasto prima del prossimo attacco.
+	 *
+	 * @return frame rimanenti
+	 */
 	public int getCoolDown() {
 		return AttackCoolDown;
 	}
 
+	/**
+	 * Aggiorna il giocatore ad ogni frame: raccolta e acquisto oggetti,
+	 * attacchi, proiettili, movimento e animazioni.
+	 */
 	@Override
 	public void update() {
 		if (!playerEvent) {
@@ -341,31 +440,67 @@ public class PlayerModel extends EntityModel {
 		}
 	}
 
+	/**
+	 * Controlla se il giocatore è bloccato in un'animazione o evento speciale.
+	 *
+	 * @return true se c'è un evento attivo, false altrimenti
+	 */
 	public boolean isPlayerEvent() {
 		return playerEvent;
 	}
 
+	/**
+	 * Attiva o disattiva un evento bloccante per il giocatore.
+	 *
+	 * @param playerEvent true per bloccare il giocatore, false per sbloccarlo
+	 * @param duration    durata in frame
+	 */
 	public void setPlayerEvent(boolean playerEvent, int duration) {
 		AnimationCoolDown = duration;
 		this.playerEvent = playerEvent;
 	}
 
+	/**
+	 * Imposta la direzione in cui guarda il giocatore.
+	 *
+	 * @param d nuova direzione
+	 */
 	public void setDirection(String d) {
 		direction = d;
 	}
 
+	/**
+	 * Controlla se il giocatore ha la chiave del dungeon.
+	 *
+	 * @return true se possiede la chiave, false altrimenti
+	 */
 	public boolean isKey() {
 		return key;
 	}
 
+	/**
+	 * Imposta il possesso della chiave.
+	 *
+	 * @param key true se ha la chiave, false altrimenti
+	 */
 	public void setKey(boolean key) {
 		this.key = key;
 	}
 
+	/**
+	 * Imposta il possesso della Triforza.
+	 *
+	 * @param t true se ha la Triforza, false altrimenti
+	 */
 	public void setTriforce(boolean t) {
 		triforce = t;
 	}
 
+	/**
+	 * Imposta il numero di rupie.
+	 *
+	 * @param r quantità di rupie
+	 */
 	public void setRupees(int r) {
 		rupees = r;
 	}

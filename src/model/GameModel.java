@@ -393,7 +393,7 @@ public class GameModel extends Observable {
 			player.setPotions(p.getPotions());
 			player.setKey(p.isKey());
 			player.resetCoolDown();
-
+			player.setScore(0);
 			justCollected = new HashSet<>(p.getJustCollected());
 			justKilled = new HashSet<>(p.getJustKilled());
 
@@ -456,6 +456,7 @@ public class GameModel extends Observable {
 			player.setArrows(0);
 			player.setTriforce(false);
 			player.setKey(false);
+			player.setScore(0);
 			profile.saveProgress(currentHealth, currentHealth, x, y, rupees, direction, cameraX, cameraY,
 					MapLabel.OVERWORLD, inventory, new HashSet<>(),new HashSet<>(),profile.getGamesPlayed(),profile.getGamesWon(),profile.getGamesLose(),profile.getHighestScore(),false,0,0);
 			changeMap(MapLabel.OVERWORLD);
@@ -465,6 +466,7 @@ public class GameModel extends Observable {
 			player.setFullHealth (profile.getFullHealth());
 			player.setDamaged (false);
 			player.resetCoolDown();
+			
 
 			player.setDirection( profile.getDirection());
 			camera.setCameraX(profile.getCameraX());

@@ -64,7 +64,7 @@ public class GameController {
 		this.model.addObserver(container.getGamePanel().getGuideView());
 
 		
-		//25
+	
 		this.timer=new Timer(25,e->{
 		
 			Controls();
