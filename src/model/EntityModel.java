@@ -319,7 +319,6 @@ public class EntityModel {
 			this.currentHealth -= amount;
 			if (this.currentHealth <= 0) {
 				alive = false;
-				gm.startEvent(GameEvent.KILL_ENEMY);
 			}
 			damaged = true;
 			coolDown = 6;

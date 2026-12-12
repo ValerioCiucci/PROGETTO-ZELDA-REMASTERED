@@ -106,6 +106,8 @@ public class MobModel extends EntityModel {
 		
 			if (!isAlive()) {
 				gm.addJustKilled(String.valueOf(getType()) + String.valueOf(spawnX) + String.valueOf(spawnY));
+				gm.startEvent(GameEvent.KILL_ENEMY);
+
 				gm.getPlayerM().score += 20;
 			}
 			if (!isAlive() && num <= 50) {
