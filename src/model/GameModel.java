@@ -1,11 +1,8 @@
 package model;
 
-import java.awt.image.BufferedImage;
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+
 import java.util.ArrayList;
-import java.util.Collections;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -14,8 +11,7 @@ import java.util.Observable;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import controller.KeyHandler;
-import view.ProfilePanel;
+
 
 /**
  * Nucleo logico dell'intero gioco: estende Observable e coordina lo stato
