@@ -2,7 +2,7 @@ package model;
 
 /**
  * Enum che definisce tutti gli eventi di gioco notificabili dal modello
- * agli observer (come la view e il gestore audio):comprende interazioni con
+ * agli observer (come la view e il gestore audio): comprende interazioni con
  * l'interfaccia e i salvataggi, azioni di combattimento, raccolta di oggetti,
  * attivazione di meccanismi ambientali e fasi dello scontro con il boss Ganon.
  *

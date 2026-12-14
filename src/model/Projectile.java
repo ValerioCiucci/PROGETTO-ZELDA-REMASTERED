@@ -110,6 +110,8 @@ public class Projectile extends EntityModel {
 	 */
 	@Override
 	public void update() {
+		// Con alive a false sarà lo stream in MapModel.checkEntities
+		// a rimuovere il proiettile dalla lista delle entità.
 		if (isCollisionOn()) {
 			alive = false;
 

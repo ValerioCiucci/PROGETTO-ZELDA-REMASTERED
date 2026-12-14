@@ -22,6 +22,7 @@ public class ItemView {
 	BufferedImage image;
 	private static final Map<ItemType, BufferedImage> sprites = new EnumMap<>(ItemType.class);
 
+	// Precaricamento statico: gli sprite degli oggetti sono pronti al primo uso.
 	static {
 		loadImages();
 	}
@@ -44,6 +45,7 @@ public class ItemView {
 		sprites.put(ItemType.TRIFORCE, ImageTools.cutImage(ImageTools.loadImg("/tools/items2.png"), 5, 0));
 		sprites.put(ItemType.HEART2, ImageTools.cutImage(ImageTools.loadImg("/tools/heart2.png"), 2, 0));
 
+		// La pedana non ha sprite: viene generata come riquadro semitrasparente.
 		BufferedImage image = new BufferedImage(48, 48, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2Img = image.createGraphics();
 		g2Img.setColor(new Color(23, 43, 54, 140));

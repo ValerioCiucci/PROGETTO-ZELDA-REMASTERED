@@ -1,6 +1,9 @@
 package model;
 /**
- * Etichetta della mappa, utilizzata per il cambio di mappa e per identificare la mappa attiva
+ * Etichetta della mappa: identifica la zona attiva e fa da chiave
+ * nell'insieme delle mappe caricate dal modello.
+ *
+ * @author Valerio Ciucci
  */
 public enum MapLabel {
 	OVERWORLD,DUNGEON,SHOPMAP,TREASUREMAP,BOSSBATTLEMAP

@@ -17,8 +17,7 @@ import model.GameModel;
  * Rappresenta la vista dedicata ai messaggi informativi, ai tutorial e alla
  * schermata finale di vittoria implementando il pattern {@link Observer}:
  * intercetta gli eventi di gioco ({@link GameEvent}) notificati dal modello
- * e disegna  avvisi contestuali (esito del salvataggio,
- * comandi di gioco)
+ * e disegna avvisi contestuali (esito del salvataggio, comandi di gioco).
  *
  * @author Valerio Ciucci
  */
@@ -49,6 +48,7 @@ public class GuideView implements Observer {
 	 * @param g2 il contesto grafico {@link Graphics2D} su cui effettuare il disegno
 	 */
 	public void draw(Graphics2D g2) {
+		// La schermata di vittoria ha priorita' sui messaggi guida degli eventi.
 		if (gm.getPlayerM().isTriforce()) {
 			g2.setColor(Color.black);
 			g2.fillRect(0, 0, gm.screenWidth, gm.screenHeight);

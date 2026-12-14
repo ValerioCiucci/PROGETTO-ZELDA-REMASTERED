@@ -121,8 +121,9 @@ public class GameModel extends Observable {
 
 	}
 	/**
-	 * Restituisce il profilo
-	 * 
+	 * Restituisce il profilo attivo nella partita corrente.
+	 *
+	 * @return il profilo attivo, oppure {@code null} se non è ancora stato scelto
 	 */
 	public Profile getProfile() {
 		return profile;
@@ -166,8 +167,9 @@ public class GameModel extends Observable {
 
 	}
 	/**
-	 * Restituisce la mappa in funzione
-	 * 
+	 * Restituisce il modello della mappa attiva, individuata da {@code mapLoaded}.
+	 *
+	 * @return la mappa attiva tra quelle caricate in {@code maps}
 	 */
 	public MapModel getMapModel() {
 		return maps.get(mapLoaded);
@@ -305,6 +307,8 @@ public class GameModel extends Observable {
 			if (state == GameState.GAME_OVER) {
 				selectedIndex = 0;
 			}
+			// Pattern Observer: setChanged abilita l'invio e notifyObservers
+			// comunica il nuovo stato alle view registrate.
 			setChanged();
 			notifyObservers(state);
 		}
@@ -325,8 +329,10 @@ public class GameModel extends Observable {
 		typed = "";
 	}
 /**
- * 
- * @param c Inserisce il carattere da tastiera dentro la variabile typed
+ * Aggiunge un carattere al nome del profilo in fase di inserimento,
+ * fino a un massimo di dieci caratteri, notificando il suono di digitazione.
+ *
+ * @param c carattere da tastiera da aggiungere a {@code typed}
  */
 	public void type(char c) {
 		if(typed.length()<10) {
@@ -406,6 +412,8 @@ public class GameModel extends Observable {
 
 			player.setDamaged(false);
 
+			// Nel salvataggio restano solo i tipi: l'inventario viene
+			// ricostruito come lista di oggetti Item.
 			for (ItemType item : p.getInventory()) {
 			    player.addInventory(new Item(item, 0, 0));
 			}
@@ -492,6 +500,7 @@ public class GameModel extends Observable {
 		} else {
 			
 			List<ItemType> inventory=new ArrayList<>();
+			// Per la serializzazione l'inventario è ridotto ai soli ItemType.
 			for(Item item:player.inventory) {
 				inventory.add(item.getType());
 			}
@@ -559,6 +568,8 @@ public class GameModel extends Observable {
 	public void checkEntrance(int num,int row) {
 		List<EntityModel> temp=null;
 		if(num==55 || num==56 || num==124) {
+			// Stream: restano solo NPC e fuochi da non rigenerare;
+			// gli altri spawn tornano disponibili rientrando nella zona.
 			justKilled=justKilled.stream().filter(entity->entity.contains("OLD_MAN") || entity.contains("FIRE")).collect(Collectors.toSet());
 		}
 		
@@ -703,8 +714,10 @@ public class GameModel extends Observable {
 
 	}
 	/**
-	 * Notifica agli observer l'aggiunta di un'entità da non generare
-	 * @param entityKilled entità da non generare
+	 * Registra l'identificativo di un'entità da non rigenerare al
+	 * ricaricamento della mappa (ad esempio un mob già sconfitto).
+	 *
+	 * @param entityKilled identificativo dell'entità da non rigenerare
 	 */
 	public void addJustKilled(String entityKilled) {
 		this.justKilled.add(entityKilled);

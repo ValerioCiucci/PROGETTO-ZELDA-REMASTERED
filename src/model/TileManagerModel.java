@@ -40,7 +40,7 @@ public class TileManagerModel {
 	}
 	
 	/**
-	 * Determina se il tile indicato è solido(ho deciso un range num di tile solidi),
+	 * Determina se il tile indicato è solido in base al suo intervallo numerico;
 	 * consente ai proiettili di attraversare determinati tile speciali
 	 * (come acqua o ostacoli bassi).
 	 *
@@ -52,6 +52,7 @@ public class TileManagerModel {
 	
 public boolean isTileSolid(int num,EntityModel entity) {
 		
+	// Eccezioni per i proiettili: alcuni tile bloccano Link ma non i colpi.
 	if(entity instanceof Projectile) {
 		
 		

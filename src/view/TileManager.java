@@ -41,7 +41,8 @@ public class TileManager {
 
 	/**
 	 * Carica il foglio sprite {@code /tiles/tiles.png} e popola l'array
-	 * {@code tile} ritagliando i tile 16x16 pixel
+	 * {@code tile} ritagliando i tile 16x16 pixel; alcuni tile speculari sono
+	 * ottenuti ribaltando quelli gia' caricati con {@link ImageTools}.
 	 */
 	public void getTileImage() {
 		try {
@@ -153,7 +154,8 @@ public class TileManager {
 	/**
 	 * Disegna sulla tela i tile visibili della mappa corrente:
 	 * calcola le coordinate a schermo sottraendo l'offset della telecamera,
-	 * 
+	 * salta i tile fuori dall'inquadratura e rimappa gli identificativi logici
+	 * o di spawn sul tile grafico corrispondente prima del rendering.
 	 *
 	 * @param g2 tela {@link Graphics2D} su cui effettuare il disegno
 	 */
@@ -170,12 +172,14 @@ public class TileManager {
 				int screenX = worldX - cameraX;
 				int screenY = worldY - cameraY;
 
+				// Culling: disegna solo i tile che intersecano l'area visibile.
 				if (screenX + TileManagerModel.tileSize > 0 && screenX < TileManagerModel.tileSize * 16 &&
 					screenY + TileManagerModel.tileSize > 0 && screenY < TileManagerModel.tileSize * 10) {
 
 					int tileIndex = (int) gm.getMapModel().getMap().get(i).get(y);
 					
 
+					// Id logici/di spawn diversi possono condividere lo stesso tile visivo.
 					switch (tileIndex) {
 					
 						case 16:

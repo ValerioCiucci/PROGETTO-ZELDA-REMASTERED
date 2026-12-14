@@ -87,6 +87,8 @@ public class KeyHandler implements KeyListener {
 
 		}
 
+		// fheld blocca la ripetizione automatica di F: un solo attacco
+		// finché il tasto non viene rilasciato.
 		if (code == KeyEvent.VK_F) {
 			if (!fheld) {
 				fheld = true;

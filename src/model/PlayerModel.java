@@ -167,6 +167,7 @@ public class PlayerModel extends EntityModel {
 	 * Esegue l'attacco in base all'oggetto equipaggiato (spada, arco o boomerang).
 	 */
 	public void attack() {
+		// Agisce solo l'oggetto nello slot selezionato dell'inventario.
 		if (getInventory().size() > getSelectedIndex()
 				&& (getInventory().get(getSelectedIndex()).getType() == ItemType.SWORD && getInventory().size() > 0
 						&& getAttack() && !getUp() && !getLeft() && !getRight() && !getDown())) {
@@ -267,6 +268,8 @@ public class PlayerModel extends EntityModel {
 	public void update() {
 		if (!playerEvent) {
 			Item item = c.checkItem(this);
+			// Raccolta e acquisto condividono il contatto con l'item:
+			// prezzo ed effetti dipendono dal suo tipo.
 			if (item != null) {
 				if (item.getType() == ItemType.SWORD) {
 					inventory.add(item);
@@ -431,6 +434,8 @@ public class PlayerModel extends EntityModel {
 			if (AnimationCoolDown <= 0) {
 				playerEvent = false;
 
+				// Stream: a fine evento chiave, cuore extra e Triforza escono
+				// dall'inventario selezionabile; il loro effetto resta come stato.
 				inventory = inventory.stream().filter(item -> item.getType() != ItemType.KEY
 						&& item.getType() != ItemType.HEART2 && item.getType() != ItemType.TRIFORCE)
 						.collect(Collectors.toList());

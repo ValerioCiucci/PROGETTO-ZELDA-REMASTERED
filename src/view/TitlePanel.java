@@ -110,6 +110,7 @@ public class TitlePanel extends JPanel  {
 			sprite++;
 			repaint();
 		}
+		// Ultimo fotogramma della dissolvenza: passaggio alla selezione profili.
 		if (sprite == 7) {
 			GameState state = GameState.PROFILE_SELECTION;
 

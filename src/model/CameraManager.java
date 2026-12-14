@@ -48,6 +48,14 @@ public class CameraManager {
 	    return 6;
 	}
 
+	/**
+	 * Controlla se la schermata candidata contiene almeno il tile centrale:
+	 * serve a non far scorrere la camera verso una zona fuori dalla mappa.
+	 *
+	 * @param nextCamX coordinata X candidata della camera in pixel
+	 * @param nextCamY coordinata Y candidata della camera in pixel
+	 * @return {@code true} se il tile centrale esiste nella griglia, {@code false} altrimenti
+	 */
 	private boolean hasTile(int nextCamX, int nextCamY) {
 	    int col = (nextCamX + gm.screenWidth / 2) / TileManagerModel.tileSize;
 	    int row = (nextCamY + gm.screenHeight / 2) / TileManagerModel.tileSize;
@@ -102,6 +110,8 @@ public void setCameraY(int camY) {
  */
 public void checkCamera(PlayerModel player) {
 
+	// La direzione si ricalcola solo a transizione ferma, così lo scorrimento
+	// non cambia obiettivo a metà percorso.
 	if (!isLoading()) {
 		mapDirection = borderChecker(player);
 	}

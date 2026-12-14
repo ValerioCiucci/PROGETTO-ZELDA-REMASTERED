@@ -48,7 +48,7 @@ public class Hud {
 			rupee = image.getSubimage(tileSize * 0, tileSize * 5, tileSize, tileSize);
 			halfheart = image.getSubimage(tileSize * 7, tileSize * 1, tileSize, tileSize);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			// Se lo spritesheet HUD non si carica, i cuori restano non inizializzati.
 			e.printStackTrace();
 		}
 
@@ -65,6 +65,7 @@ public class Hud {
 	 * @param g2 il contesto grafico {@link Graphics2D} su cui effettuare il disegno
 	 */
 	public void draw(Graphics2D g2) {
+		// Cuori: pieno, mezzo (salute con .5) o vuoto in base alla salute corrente.
 		for (float i = 0; i < gm.getPlayerM().getFullHealth(); i++) {
 			if (i + 1 <= gm.getPlayerM().getCurrentHealth()) {
 				g2.drawImage(heart, ((int) i * 35) + 10, 10, 32, 32, null);
@@ -99,6 +100,7 @@ public class Hud {
 		if (gm.getPlayerM().getInventory().size() > 0) {
 
 			for (int i = 0; i < gm.getPlayerM().getInventory().size(); i++) {
+				// Chiave e Triforza non occupano gli slot visibili dell'inventario.
 				if (gm.getPlayerM().getInventory().get(i).getType() != ItemType.KEY
 						&& gm.getPlayerM().getInventory().get(i).getType() != ItemType.TRIFORCE) {
 					Item item = gm.getPlayerM().getInventory().get(i);
@@ -122,6 +124,7 @@ public class Hud {
 		g2.drawRoundRect(x3, y, 48, 48, 0, 0);
 		g2.drawRoundRect(x4, y, 48, 48, 0, 0);
 
+		// Bordo rosso sullo slot dell'inventario attualmente selezionato.
 		g2.setStroke(new BasicStroke(5));
 		g2.setColor(Color.RED);
 		if (gm.getPlayerM().getSelectedIndex() == 0) {

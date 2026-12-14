@@ -22,6 +22,7 @@ import javax.imageio.ImageIO;
  */
 public class ImageTools {
 	private static Font zeldaFont;
+	// Caricamento una tantum del font pixel; in caso di errore si usa un font di ripiego.
 static {
 	try {
 	    zeldaFont = Font.createFont(
@@ -33,11 +34,13 @@ static {
 	    zeldaFont = new Font("Monospaced", Font.BOLD, 18);
 	}
 }
-/**Restituisce il font utilizzato nelle interfacce grafiche del progetto
- * 
- * @param size dimensione del font
- * @return font da restituire
- */
+	/**
+	 * Restituisce il font utilizzato nelle interfacce grafiche del progetto,
+	 * ridimensionato alla dimensione richiesta.
+	 *
+	 * @param size dimensione del font
+	 * @return il font alla dimensione richiesta
+	 */
 public static Font getZeldaFont(float size) { 
 	return zeldaFont.deriveFont(size); 
 	}
@@ -53,7 +56,7 @@ public static Font getZeldaFont(float size) {
 		try {
 			return ImageIO.read(ImageTools.class.getResourceAsStream(path));
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
+			// Risorsa non leggibile: il chiamante riceve null.
 			e.printStackTrace();
 		}
 		return null;

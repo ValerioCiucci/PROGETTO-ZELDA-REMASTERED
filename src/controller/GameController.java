@@ -54,6 +54,8 @@ public class GameController {
 	
 
 		
+		// Observer: pannelli, audio e sotto-view ricevono le notifiche
+		// del modello e si aggiornano senza essere richiamati uno a uno.
 		this.model.addObserver(container.getGamePanel());
 		
 		this.model.addObserver(container.getProfilePanel());
@@ -67,6 +69,8 @@ public class GameController {
 	
 		this.timer=new Timer(25,e->{
 		
+			// Game loop ogni 25 ms: prima si traducono gli input
+			// correnti, poi si aggiorna il modello.
 			Controls();
 			
 			model.update();
@@ -82,6 +86,8 @@ public class GameController {
 				
 
 			}	
+			// Il cooldown scende di un tick alla volta, così un tasto
+			// tenuto premuto non ripete la stessa azione a ogni ciclo.
 			if (keyCoolDown>0) {
 				keyCoolDown--;
 				
@@ -110,7 +116,7 @@ public class GameController {
 	/**
 	 * Gestisce i controlli da tastiera in base allo stato corrente del gioco
 	 * (schermata iniziale, selezione profilo, digitazione nome, partita attiva,
-	 * pausa, game over e schermata guida) , inclusa l'attivazione del fullscreen.
+	 * pausa, game over e schermata guida),inclusa l'attivazione del fullscreen.
 	 */
 	public void Controls() {
 		
@@ -121,6 +127,8 @@ public class GameController {
 			
 		}
 		
+// Gli stessi flag di KeyHandler vengono tradotti in azioni diverse
+// a seconda dello stato di gioco corrente.
 switch(model.getGameState()) {
 case PLAYING:
 if(!model.getPlayerM().gotDamaged()) {

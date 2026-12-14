@@ -309,8 +309,8 @@ public class EntityModel {
 
 	/**
 	 * Applica una quantità di danno all'entità se il tempo di invulnerabilità è scaduto:
-	 * decrementa i punti vita, imposta lo stato di morte notificando l'evento {@code KILL_ENEMY}
-	 * se la salute scende a zero o meno, e attiva il cooldown di danneggiamento.
+	 * decrementa i punti vita, imposta lo stato di morte se la salute scende
+	 * a zero o meno, e attiva il cooldown di danneggiamento.
 	 *
 	 * @param amount quantità di danno da sottrarre ai punti vita
 	 */
@@ -377,6 +377,7 @@ public class EntityModel {
 			projectile.down = true;
 		}
 		gm.getMapModel().addEntity(projectile);
+		// Notifica agli Observer: la view può così rappresentare il nuovo proiettile.
 		gm.notifyNewEntity(projectile);
 	}
 
@@ -442,6 +443,8 @@ public class EntityModel {
 			return;
 		}
 
+		// Lo spostamento avviene solo dopo i controlli di collisione:
+		// se un tile o un'entità blocca, la posizione resta invariata.
 		if (up || down || left || right) {
 			if (up)
 				direction = "up";

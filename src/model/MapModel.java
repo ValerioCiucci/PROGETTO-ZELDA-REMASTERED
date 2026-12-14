@@ -92,6 +92,8 @@ public class MapModel {
 		Rectangle camera2 = new Rectangle(gm.getCameraManager().getCameraX(), gm.getCameraManager().getCameraY(),
 				gm.screenWidth - 100, gm.screenHeight - 100);
 
+		// Iterazione su una copia: l'update può aggiungere proiettili
+		// senza modificare la lista che si sta scorrendo.
 		new ArrayList<>(entities).forEach(entity -> {
 			Rectangle entityBox = new Rectangle(entity.getX() + entity.solidArea.x, entity.getY() + entity.solidArea.y,
 					entity.solidArea.width, entity.solidArea.height);
@@ -118,6 +120,7 @@ public class MapModel {
 
 		});
 
+		// Stream: rimuove in blocco le entità sconfitte o disattivate.
 		entities = entities.stream().filter(EntityModel::isAlive)
 
 				.collect(Collectors.toList());
@@ -169,6 +172,8 @@ public class MapModel {
 	 * @param row indice di riga nella griglia della mappa
 	 */
 	public void checkSpawn(int num, int col, int row) {
+		// Gli identificativi tipo+coordinate evitano di rigenerare
+		// mob già sconfitti e oggetti già raccolti.
 		int x = 0;
 		int y = 0;
 		if (col != 0)
@@ -331,6 +336,8 @@ public class MapModel {
 
 					if (map[y].equals("|"))
 						continue;
+					// Ogni numero del file è insieme tile della griglia
+					// e possibile punto di spawn di entità o oggetti.
 					checkSpawn(Integer.valueOf(map[y]), y, map1.size());
 
 					riga.add(Integer.valueOf(map[y]));

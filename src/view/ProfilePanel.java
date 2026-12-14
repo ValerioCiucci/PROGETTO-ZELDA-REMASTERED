@@ -18,14 +18,14 @@ import model.Profile;
 import model.SaveManager;
 
 /**
-- Pannello grafico dedicato alla selezione e gestione dei profili di gioco
-- che estende {@link JPanel} e implementa il pattern {@link Observer}:
-- gestisce il rendering dei tre slot di salvataggio (mostrando nickname,
-- inserimento testuale per nuovi profili e statistiche di partite vinte,
-- giocate, perse e punteggio record) oltre alla schermata della classifica
-- ordinata per punteggio
+ * Pannello grafico dedicato alla selezione e gestione dei profili di gioco
+ * che estende {@link JPanel} e implementa il pattern {@link Observer}:
+ * gestisce il rendering dei tre slot di salvataggio (mostrando nickname,
+ * inserimento testuale per nuovi profili e statistiche di partite vinte,
+ * giocate, perse e punteggio record) oltre alla schermata della classifica
+ * ordinata per punteggio.
  *
-- @author Valerio Ciucci
+ * @author Valerio Ciucci
  */
 @SuppressWarnings("deprecation")
 public class ProfilePanel extends JPanel implements Observer {
@@ -38,10 +38,10 @@ public class ProfilePanel extends JPanel implements Observer {
 	private int yCursor = 0;
 
 	/**
-- Costruttore del pannello profili: associa il componente al modello
--  del gioco {@link GameModel}.
-	 
-- *@param model il modello  del gioco
+	 * Costruttore del pannello profili: associa il componente al modello
+	 * del gioco {@link GameModel} e precarica gli avatar degli slot.
+	 *
+	 * @param model il modello del gioco
 	 */
 	public ProfilePanel(GameModel model) {
 		gm = model;
@@ -55,11 +55,12 @@ public class ProfilePanel extends JPanel implements Observer {
 	
 
 	/**
-- Riceve gli aggiornamenti di stato dal modello osservato ({@link Observable})
-- verificando l'ingresso nella schermata di selezione profilo ({@code PROFILE_SELECTION}).
+	 * Riceve gli aggiornamenti di stato dal modello osservato ({@link Observable})
+	 * verificando l'ingresso nella schermata di selezione profilo
+	 * ({@code PROFILE_SELECTION}).
 	 *
-- @param o   l'oggetto osservabile che ha inviato la notifica
-- @param arg il nuovo stato del gioco ({@link GameState}) notificato dal modello
+	 * @param o   l'oggetto osservabile che ha inviato la notifica
+	 * @param arg il nuovo stato del gioco ({@link GameState}) notificato dal modello
 	 */
 	@Override
 	public void update(Observable o, Object arg) {
@@ -75,7 +76,7 @@ public class ProfilePanel extends JPanel implements Observer {
 	}
 
 	/**
-- Richiede il ridisegno grafico del pannello invocando {@link #repaint()}.
+	 * Richiede il ridisegno grafico del pannello invocando {@link #repaint()}.
 	 */
 	public void paint() {
 		repaint();
@@ -83,13 +84,13 @@ public class ProfilePanel extends JPanel implements Observer {
 	}
 
 	/**
-- Esegue il rendering completo della schermata dei profili o della classifica:
-- applica il fattore di scala rispetto alla finestra, disegna lo sfondo e
-- mostra alternativamente i tre slot di salvataggio con il relativo cursore di
-- selezione, l'anteprima del nome digitato e le statistiche, oppure l'elenco
-- ordinato dei profili nella vista classifica.
+	 * Esegue il rendering completo della schermata dei profili o della classifica:
+	 * applica il fattore di scala rispetto alla finestra, disegna lo sfondo e
+	 * mostra alternativamente i tre slot di salvataggio con il relativo cursore di
+	 * selezione, l'anteprima del nome digitato e le statistiche, oppure l'elenco
+	 * ordinato dei profili nella vista classifica.
 	 *
-- @param g tela {@link Graphics} fornita da Swing
+	 * @param g tela {@link Graphics} fornita da Swing
 	 */
 	@Override
 	protected void paintComponent(Graphics g) {
@@ -187,6 +188,7 @@ public class ProfilePanel extends JPanel implements Observer {
 			int score3 = gm.getProfileList().get(2).getHighestScore();
 			int av3 = gm.getProfileList().get(2).getAvatarIndex();
 
+			// In inserimento, il nickname dello slot selezionato mostra il testo digitato.
 			if (gm.getGameState() == GameState.TYPING) {
 
 				if (gm.getSelectedIndex() == 0) {
@@ -263,6 +265,7 @@ public class ProfilePanel extends JPanel implements Observer {
 			g2.drawString("tieni premuto C per visualizzare la classifica", 180, y + 300);
 			g2.drawString("premi E per eliminare il salvataggio selezionato", 180, y + 330);
 		} else {
+			// Classifica con stream: esclude gli slot vuoti e ordina per punteggio decrescente.
 			List<Profile> leaderBoard = gm.getProfileList().stream()
 					.filter(profile -> !(profile.getNick().equals("NUOVA PARTITA")))
 					.sorted(Comparator.comparingInt(Profile::getScore).reversed()).toList();

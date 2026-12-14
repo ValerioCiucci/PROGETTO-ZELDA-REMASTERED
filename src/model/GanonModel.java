@@ -69,7 +69,7 @@ public class GanonModel extends MobModel {
 	/**
 	 * Gestisce i danni subiti da Ganon: notifica l'evento {@code GANON_DAMAGED}
 	 * rispettando il timer di invulnerabilità, sottrae i punti vita e, in caso di
-	 * sconfitta, rimuove gli oggetti della mappa, registra l'uccisione, notifica
+	 * sconfitta, rimuove gli oggetti della mappa, notifica
 	 * {@code GANON_KILLED}, assegna 500 punti al giocatore e sostituisce il tile
 	 * per sbloccare l'accesso alla sala successiva.
 	 *
@@ -150,6 +150,8 @@ public class GanonModel extends MobModel {
 			}
 		} else {
 
+			// A ogni urto sceglie a caso una nuova diagonale: è la base
+			// dell'IA di movimento di Ganon.
 			int num = new Random().nextInt(4);
 			for (int i = 0; i < directions.length; i++) {
 				if (i == num) {
@@ -203,6 +205,8 @@ public class GanonModel extends MobModel {
 					setCollisionOn(false);
 					super.update();
 					
+					// Fasi alternate: invisibile mentre si sposta, poi visibile
+					// e fermo nella finestra successiva.
 					if (GanonCoolDown2 >= 0) {
 						setVisible(false);
 						move();

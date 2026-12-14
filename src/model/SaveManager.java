@@ -36,6 +36,7 @@ public class SaveManager {
 			if (!Files.exists(saveDir)) {
 				Files.createDirectories(saveDir);
 			}
+			// Serializzazione Java: l'intero Profile finisce nel file .ser omonimo.
 			Path filePath = saveDir.resolve(profile.getNick() + ".ser");
 			try (OutputStream os = Files.newOutputStream(filePath);
 					ObjectOutputStream oos = new ObjectOutputStream(os)) {
@@ -98,6 +99,8 @@ public class SaveManager {
 				e.printStackTrace();
 			}
 		}
+		// Stream sui file .ser: filtro per estensione, nickname ricavato
+		// dal nome del file e caricamento di ciascun profilo.
 		try (Stream<Path> stream = Files.list(savePath)) {
 			profiles = stream
 					.filter(path -> path.getFileName().toString().endsWith(".ser"))

@@ -104,6 +104,7 @@ public class GamePanel extends JPanel implements java.util.Observer {
 			playerView.loadImages();
 		}
 
+		// Observer: a ogni nuova entita' del model corrisponde una nuova view da disegnare.
 		if (arg instanceof MobModel) {
 
 			MobModel entity = (MobModel) arg;
@@ -169,10 +170,12 @@ public class GamePanel extends JPanel implements java.util.Observer {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2 = (Graphics2D) g;
+		// Sincronizzazione view/model: rimuove le view di entita' e proiettili non piu' in mappa.
 		mobList.removeIf(view -> !(model.getMapEntities().contains(view.getEntityModel())));
 		projectileList.removeIf(view -> !(model.getMapEntities().contains(view.getProjectile())));
 		for (EntityModel entity : model.getMapEntities()) {
 			if (entity instanceof MobModel mob) {
+				// Con uno stream verifica se il mob ha gia' una view; altrimenti la crea.
 				boolean flag = mobList.stream().anyMatch(view -> view.getEntityModel() == mob);
 				if (!flag) {
 					mobList.add(new MobView(mob));
@@ -180,10 +183,12 @@ public class GamePanel extends JPanel implements java.util.Observer {
 			}
 		}
 
+		// Scala il rendering logico alla dimensione reale della finestra Swing.
 		double scaleX = (double) getWidth() / model.screenWidth;
 		double scaleY = (double) getHeight() / model.screenHeight;
 		g2.scale(scaleX, scaleY);
 
+		// Ordine di disegno: tile, entita', proiettili, oggetti, giocatore, HUD e overlay.
 		tilem.draw(g2);
 		if (model.getMapEntities().size() > 0) {
 			for (EntityView mobview : mobList) {

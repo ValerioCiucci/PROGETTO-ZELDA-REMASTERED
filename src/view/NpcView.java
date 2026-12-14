@@ -108,6 +108,7 @@ public class NpcView extends EntityView {
 
 		super.draw(g2, em, cameraX, cameraY);
 
+		// Fumetto di dialogo solo fuori dai caricamenti e se c'e' un testo attivo.
 		if (!CameraManager.isLoading && npcModel.getDialogue() != null) {
 			g2.setColor(Color.white);
 

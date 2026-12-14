@@ -70,8 +70,8 @@ public class MobModel extends EntityModel {
 	}
 
 	/**
-	 * Rilascia una rupia nella posizione corrente del nemico e assegna 20 punti
-	 * al giocatore qualora il nemico sia stato sconfitto.
+	 * Rilascia una rupia nella posizione corrente del nemico
+	 * qualora il nemico sia stato sconfitto.
 	 */
 	public void dropRupee() {
 		if (!isAlive()) {
@@ -105,6 +105,8 @@ public class MobModel extends EntityModel {
 			super.takeDamage(amount);
 		
 			if (!isAlive()) {
+				// Identificativo tipo+spawn: impedisce che lo stesso mob
+				// ricompaia al ricaricamento della mappa.
 				gm.addJustKilled(String.valueOf(getType()) + String.valueOf(spawnX) + String.valueOf(spawnY));
 				gm.startEvent(GameEvent.KILL_ENEMY);
 
@@ -131,6 +133,8 @@ public class MobModel extends EntityModel {
 	 */
 	@Override
 	public void update() {
+		// IA semplice: ai bordi della camera inverte direzione;
+		// dopo un urto ne sceglie una casuale.
 		
 		if (gm.getCameraManager().borderChecker(this) == 1) {
 

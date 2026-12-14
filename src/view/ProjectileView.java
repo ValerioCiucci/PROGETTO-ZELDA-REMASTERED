@@ -97,6 +97,7 @@ public class ProjectileView extends EntityView {
 			spriteSize = spriteMap.get("DOWN").length;
 
 			break;
+		// Boomerang: tre fotogrammi per direzione, ruotati/ribaltati dallo sprite base.
 		case BOOMERANG:
 			image = ImageTools.cutImage(ImageTools.loadImg("/tools/weapons1.png"), 1, 0);
 			BufferedImage image2 = ImageTools.cutImage(ImageTools.loadImg("/tools/weapons1.png"), 2, 0);
@@ -121,20 +122,6 @@ public class ProjectileView extends EntityView {
 
 	}
 
-	/**
-	 * Disegna il proiettile sulla tela delegando il rendering alla
-	 * superclasse {@link EntityView#draw(Graphics2D, EntityModel, int, int)}.
-	 *
-	 * @param g2      il contesto grafico {@link Graphics2D} su cui effettuare il disegno
-	 * @param em      il modello dell'entità da renderizzare
-	 * @param cameraX l'offset orizzontale della telecamera nella mappa
-	 * @param cameraY l'offset verticale della telecamera nella mappa
-	 */
-	@Override
-	public void draw(Graphics2D g2, EntityModel em, int cameraX, int cameraY) {
 
-		super.draw(g2, em, cameraX, cameraY);
-
-	}
 
 }

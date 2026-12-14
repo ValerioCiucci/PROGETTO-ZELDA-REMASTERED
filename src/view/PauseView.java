@@ -76,6 +76,7 @@ public class PauseView {
 		g2.setColor(Color.WHITE);
 		// g2.drawRoundRect(x, y, saveWidth, saveHeight, 15, 15);
 
+		// Cursore e bordo rosso seguono l'opzione selezionata nel model.
 		if (gm.getSelectedIndex() == 0) {
 			g2.setColor(Color.red);
 			yCursor = (y + saveHeight / 2) + 5;

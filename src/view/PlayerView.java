@@ -94,6 +94,7 @@ public class PlayerView extends EntityView implements Observer {
 						canAttack ? ImageTools.cutImage(sheet, 2, 6) : ImageTools.cutImage(sheet, 2, 0),
 						ImageTools.cutImage(sheet, 2, 0) });
 
+		// La direzione sinistra si ottiene specchiando gli sprite di destra.
 		spriteMap.put("LEFT",
 				new BufferedImage[] { ImageTools.flipHorizontal(ImageTools.cutImage(sheet, 0, 0)),
 						ImageTools.flipHorizontal(ImageTools.cutImage(sheet, 1, 0)),
@@ -118,6 +119,7 @@ public class PlayerView extends EntityView implements Observer {
 	 * @param cameraY l'offset verticale della telecamera nella mappa
 	 */
 	public void draw(Graphics2D g2, PlayerModel em, int cameraX, int cameraY) {
+		// Animazione speciale (oggetto raccolto) ha priorita' sul disegno normale.
 		if (playerAnimation != null) {
 			if (playerAnimation == GameEvent.ITEM_FOUND) {
 				visualX = em.getX() - cameraX;
@@ -234,6 +236,7 @@ public class PlayerView extends EntityView implements Observer {
 			animation=false;
 		}
 
+		// Scaduto il cooldown, si torna al rendering standard del giocatore.
 		if(animationCoolDown<=0){
 			playerAnimation=null;
 		}
@@ -268,6 +271,7 @@ public class PlayerView extends EntityView implements Observer {
 	 */
 	@Override
 	public void update(Observable o, Object arg) {
+		// Observer: cambio oggetto selezionato o inizio partita ricarica gli sprite.
 		if (arg instanceof Integer || arg == GameState.PLAYING) {
 			loadImages();
 		} else if (arg == GameState.PROFILE_SELECTION) {

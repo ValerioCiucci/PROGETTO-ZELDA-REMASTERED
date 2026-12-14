@@ -8,6 +8,7 @@ import java.util.Set;
  * Memorizza i dati  (nickname e indice avatar), le statistiche delle
  * partite (giocate, vinte, perse e punteggio massimo) e lo stato completo
  * dell'ultimo salvataggio (posizione, vita, inventario, mappa e progressi).
+ * Essendo serializzato da SaveManager, contiene solo dati di salvataggio.
  *
  * @author Valerio Ciucci
  */

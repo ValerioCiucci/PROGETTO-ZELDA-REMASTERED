@@ -131,6 +131,8 @@ public class GanonProjectile extends Projectile {
 		}
 
 		if (!isCollisionOn()) {
+			// Le quattro traiettorie diagonali differiscono solo per
+			// il segno degli spostamenti su x e y.
 			switch (projectileNum) {
 
 			case 0:

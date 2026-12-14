@@ -51,6 +51,7 @@ public class MainFrame extends JFrame implements Observer {
 
 				GameState state = (GameState) arg;
 
+				// CardLayout: mostra la schermata dello stato e le assegna il focus.
 				switch (state) {
 				case TITLESCREEN:
 					cardLayout.show(container, "TITLESCREEN");
@@ -98,6 +99,7 @@ public class MainFrame extends JFrame implements Observer {
 		container.add(profilePanel, "PROFILE");
 		BufferedImage Icon = ImageTools.loadImg("/titlescreen/zelda_icon.png");
 		setIconImage(Icon);
+		// Cursore trasparente: durante il gioco il puntatore del mouse resta nascosto.
 		BufferedImage cursorImg = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
 		Cursor blankCursor = Toolkit.getDefaultToolkit().createCustomCursor(cursorImg, new Point(0, 0), "blank cursor");
 		this.setCursor(blankCursor);

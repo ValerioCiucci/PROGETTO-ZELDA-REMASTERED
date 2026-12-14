@@ -108,6 +108,7 @@ public class EntityView {
 		if (frames != null && frames.length > 0) {
 			BufferedImage image = null;
 
+			// Movimento: fotogramma ciclico; attacco e fermo usano frame dedicati se presenti.
 			if (em.getUp() || em.getRight() || em.getLeft() || em.getDown()) {
 				int index = spriteNum - 1;
 				if (index >= frames.length) {
@@ -128,6 +129,7 @@ public class EntityView {
 				}
 			}
 
+			// Coordinate mondo -> schermo: si sottrae l'offset della telecamera.
 			visualX = em.getX() - cameraX;
 			visualY = em.getY() - cameraY;
 

@@ -21,7 +21,7 @@ public class OctorokModel extends MobModel {
 	 * Costruttore dell'Octorok: inizializza la tipologia, le coordinate nella mappa,
 	 * il modello principale del gioco, la zona di spawn e imposta i parametri
 	 * specifici della variante (punti vita, direzione iniziale, velocità, area
-	 * solida di collisione e danno inflitto).
+	 * solida di collisione e danno inflitto)
 	 *
 	 * @param t    tipologia dell'entità ({@link EntityType})
 	 * @param x    coordinata orizzontale iniziale nella mappa
@@ -55,6 +55,8 @@ public class OctorokModel extends MobModel {
 	 */
 	public void checkCast() {
 
+		// Confronto in coordinate tile, non in pixel: per la variante
+		// mobile basta che Link sia sulla stessa riga o colonna.
 		int player_x_row = gm.getPlayerM().getX() / TileManagerModel.tileSize;
 		int player_y_col = gm.getPlayerM().getY() / TileManagerModel.tileSize;
 

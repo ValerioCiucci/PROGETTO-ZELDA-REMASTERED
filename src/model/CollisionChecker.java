@@ -3,8 +3,8 @@ package model;
 import java.awt.Rectangle;
 /**
  * Gestisce il rilevamento delle collisioni nel modello di gioco:
- * verifica l' impatto delle entità con i tile solidi, le collisioni tra
- * giocatore e nemici, i proiettili, gli attacchi con la spada e la raccolta degli oggetti
+ * verifica l'impatto delle entità con i tile solidi, le collisioni tra
+ * giocatore e nemici, i proiettili, gli attacchi con la spada e la raccolta degli oggetti.
  *
  * @author Valerio Ciucci
  */
@@ -48,6 +48,8 @@ public class CollisionChecker {
                 return;
             }
         int tileNum1, tileNum2;
+        // Si controllano i due tile sul lato di movimento: l'hitbox può
+        // trovarsi a cavallo di due tile adiacenti.
 
         switch (entity.getDirection().toLowerCase()) {
             case "up" -> {
@@ -157,6 +159,8 @@ public class CollisionChecker {
             case "right" -> nextX += entityModel.speed;
         }
 
+        // Hitbox anticipata di un passo nella direzione corrente: la
+        // collisione scatta prima che le due aree si sovrappongano del tutto.
         Rectangle nextBox = new Rectangle(nextX, nextY, entityModel.solidArea.width, entityModel.solidArea.height);
 
         for (EntityModel entity : gm.getMapEntities()) {
@@ -246,6 +250,7 @@ public class CollisionChecker {
     	            projectile.solidArea.width,
     	            projectile.solidArea.height
     	        );
+    	 // I proiettili nemici colpiscono solo Link; gli altri colpiscono i mob.
     	 if(type!=EntityType.FIREBALL && type!=EntityType.GANON_FIREBALL) {
     	
     		 for (EntityModel mob : gm.getMapEntities()) {

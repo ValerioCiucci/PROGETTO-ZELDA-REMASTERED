@@ -55,6 +55,7 @@ public class MobView extends EntityView {
 			spriteMap.put("DOWN", new BufferedImage[] { ImageTools.cutImage(image, 0, 0) });
 			spriteSize = spriteMap.get("DOWN").length;
 			break;
+		// MOB1: destra, alto e basso derivano da ribaltamenti/rotazioni dello sprite base.
 		case MOB1:
 			image = ImageTools.loadImg("/mob/mob1.png");
 			spriteMap.put("LEFT",

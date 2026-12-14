@@ -66,6 +66,7 @@ public class GameoverView {
 		g2.setColor(Color.WHITE);
 		
 
+		// Cursore e bordo rosso seguono l'opzione selezionata nel model.
 		if (gm.getSelectedIndex() == 0) {
 			g2.setColor(Color.red);
 

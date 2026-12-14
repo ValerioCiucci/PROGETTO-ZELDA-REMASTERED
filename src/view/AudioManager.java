@@ -68,6 +68,7 @@ public class AudioManager implements Observer {
 	 */
 	public void play(String filename) {
 
+		// Evita di riavviare la stessa traccia di sottofondo gia' in loop.
 		if (!this.filename.equals(filename)) {
 			this.filename = filename;
 
@@ -170,7 +171,7 @@ public class AudioManager implements Observer {
 	 */
 	@Override
 	public void update(Observable o, Object arg) {
-		// TODO Auto-generated method stub
+		// Observer: il tipo di arg distingue stato, evento sonoro e cambio mappa.
 		String filename = "";
 		if (arg != null) {
 			if (arg instanceof GameState) {
@@ -279,6 +280,7 @@ public class AudioManager implements Observer {
 				}
 
 			} else if (arg instanceof MapLabel) {
+				// La musica di mappa cambia solo durante la partita (PLAYING).
 				MapLabel label = (MapLabel) arg;
 				if (state == GameState.PLAYING) {
 					switch (label) {
@@ -313,6 +315,7 @@ public class AudioManager implements Observer {
 						break;
 					case BOSSBATTLEMAP:
 						
+						// Dopo la sconfitta di Ganon, nella stessa mappa parte il tema finale.
 						if (event!=null && event == GameEvent.GANON_KILLED ) {
 							filename = "audio/Ending.wav";
 							if (!this.filename.equals(filename))
