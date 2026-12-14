@@ -44,7 +44,7 @@ public class GamePanel extends JPanel implements java.util.Observer {
 	PlayerView playerView;
 	GuideView GuideView;
 
-	private List<EntityView> mobList;
+	private List<EntityView> entityList;
 	private List<ProjectileView> projectileList;
 
 	PauseView pause;
@@ -79,7 +79,7 @@ public class GamePanel extends JPanel implements java.util.Observer {
 		this.playerView = new PlayerView(model.getPlayerM());
 
 		pause = new PauseView(model);
-		mobList = new ArrayList<>();
+		entityList = new ArrayList<>();
 		projectileList = new ArrayList<>();
 		this.setPreferredSize(new Dimension(model.screenWidth, model.screenHeight));
 		this.setBackground(Color.black);
@@ -109,14 +109,14 @@ public class GamePanel extends JPanel implements java.util.Observer {
 
 			MobModel entity = (MobModel) arg;
 
-			mobList.add(new MobView(entity));
+			entityList.add(new MobView(entity));
 
 		}
 		if (arg instanceof NpcModel) {
 
 			NpcModel entity = (NpcModel) arg;
 
-			mobList.add(new NpcView(entity));
+			entityList.add(new NpcView(entity));
 
 		}
 		if (arg instanceof Projectile) {
@@ -171,14 +171,14 @@ public class GamePanel extends JPanel implements java.util.Observer {
 		super.paintComponent(g);
 		Graphics2D g2 = (Graphics2D) g;
 		// Sincronizzazione view/model: rimuove le view di entita' e proiettili non piu' in mappa.
-		mobList.removeIf(view -> !(model.getMapEntities().contains(view.getEntityModel())));
+		entityList.removeIf(view -> !(model.getMapEntities().contains(view.getEntityModel())));
 		projectileList.removeIf(view -> !(model.getMapEntities().contains(view.getProjectile())));
 		for (EntityModel entity : model.getMapEntities()) {
 			if (entity instanceof MobModel mob) {
-				// Con uno stream verifica se il mob ha gia' una view; altrimenti la crea.
-				boolean flag = mobList.stream().anyMatch(view -> view.getEntityModel() == mob);
+				// Con uno stream verifica se il mob ha gia' una view, altrimenti la crea.
+				boolean flag = entityList.stream().anyMatch(view -> view.getEntityModel() == mob);
 				if (!flag) {
-					mobList.add(new MobView(mob));
+					entityList.add(new MobView(mob));
 				}
 			}
 		}
@@ -191,9 +191,9 @@ public class GamePanel extends JPanel implements java.util.Observer {
 		// Ordine di disegno: tile, entita', proiettili, oggetti, giocatore, HUD e overlay.
 		tilem.draw(g2);
 		if (model.getMapEntities().size() > 0) {
-			for (EntityView mobview : mobList) {
-				if (mobview.getEntityModel().isVisible())
-					mobview.draw(g2, mobview.getEntityModel(), model.getCameraManager().getCameraX(),
+			for (EntityView entityview : entityList) {
+				if (entityview.getEntityModel().isVisible())
+					entityview.draw(g2, entityview.getEntityModel(), model.getCameraManager().getCameraX(),
 							model.getCameraManager().getCameraY());
 
 			
@@ -253,14 +253,14 @@ public class GamePanel extends JPanel implements java.util.Observer {
 		if (model.getGameState() == GameState.GUIDE) {
 			GuideView.draw(g2);
 			if (model.getPlayerM().isTriforce()) {
-				for (EntityView mobview : mobList) {
-					if (mobview.getEntityModel() instanceof NpcModel) {
-						NpcModel npc = (NpcModel) mobview.getEntityModel();
+				for (EntityView entityview : entityList) {
+					if (entityview.getEntityModel() instanceof NpcModel) {
+						NpcModel npc = (NpcModel) entityview.getEntityModel();
 						npc.setDialogue(null);
 
 					}
-					if (mobview.getEntityModel().isVisible())
-						mobview.drawSprite(g2, model.getCameraManager().getCameraX(),
+					if (entityview.getEntityModel().isVisible())
+						entityview.drawSprite(g2, model.getCameraManager().getCameraX(),
 								model.getCameraManager().getCameraY(), "DOWN", 1);
 
 				}
